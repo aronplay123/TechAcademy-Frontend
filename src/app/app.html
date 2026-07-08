@@ -1,0 +1,52 @@
+<div style="padding: 30px; font-family: sans-serif;">
+  <h1>Gestión de Productos (Angular + Spring Boot + MySQL)</h1>
+  <hr>
+
+  <h3 *ngIf="!esEdicion">Agregar Nuevo Producto</h3>
+  <h3 *ngIf="esEdicion" style="color: #0275d8;">Modificar Producto (ID: {{nuevoProducto.id}})</h3>
+
+  <div style="margin-bottom: 20px;">
+    <input type="text" [(ngModel)]="nuevoProducto.nombre" placeholder="Nombre del producto" style="padding: 5px; margin-right: 10px;">
+    <input type="number" [(ngModel)]="nuevoProducto.precio" placeholder="Precio" style="padding: 5px; margin-right: 10px;">
+
+    <button (click)="guardar()" [style.background-color]="esEdicion ? '#0275d8' : 'green'" style="padding: 6px 12px; color: white; border: none; cursor: pointer; font-weight: bold; border-radius: 3px;">
+      {{ esEdicion ? 'Actualizar en MySQL' : 'Guardar en MySQL' }}
+    </button>
+
+    <button *ngIf="esEdicion" (click)="cancelarEdicion()" style="padding: 6px 12px; background-color: #6c757d; color: white; border: none; cursor: pointer; margin-left: 10px; border-radius: 3px;">
+      Cancelar
+    </button>
+  </div>
+
+  <h3>Inventario Actual (Base de datos MySQL)</h3>
+  <table border="1" cellpadding="10" style="border-collapse: collapse; width: 600px; text-align: left;">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th style="text-align: center;">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let prod of listaProductos">
+        <td>{{ prod.id }}</td>
+        <td>{{ prod.nombre }}</td>
+        <td>${{ prod.precio }}</td>
+        <td style="text-align: center;">
+          <button (click)="seleccionarParaEditar(prod)" style="background-color: #f0ad4e; color: white; border: none; padding: 4px 8px; cursor: pointer; margin-right: 5px; border-radius: 3px; font-weight: bold;">
+            Editar
+          </button>
+
+          <button (click)="borrar(prod.id)" style="background-color: red; color: white; border: none; padding: 4px 8px; cursor: pointer; border-radius: 3px; font-weight: bold;">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+
+      <tr *ngIf="listaProductos.length === 0">
+        <td colspan="4" style="text-align: center; color: gray; padding: 15px;">No hay productos registrados en MySQL aún.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
